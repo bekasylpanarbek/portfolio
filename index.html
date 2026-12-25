@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Bekasyl Panarbek portfolio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Bekasyl Panarbek, backend developer in Taraz, Kazakhstan. Node.js, TypeScript, PostgreSQL. Looking for a backend internship.">
+<meta name="theme-color" content="#04100c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Onest:wght@400;500;600&family=Tektur:wght@600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#about" data-t="skip">К содержанию</a>
+<canvas id="city" aria-hidden="true"></canvas>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<header>
+<a class="req" href="#top" id="badge">GET /bekasyl</a>
+<nav aria-label="Menu">
+<a href="#about" data-t="n1">Обо мне</a><a href="#api">API</a><a href="#apps" data-t="n3">Приложения</a><a href="#stack" data-t="n4">Стек</a><a href="#contact" data-t="n5">Контакты</a>
+</nav>
+<div class="lang" role="group" aria-label="Language"><button type="button" id="lang-ru" lang="ru" aria-pressed="true">RU</button><button type="button" id="lang-en" lang="en" aria-pressed="false">EN</button><button type="button" id="lang-kk" lang="kk" aria-pressed="false">KZ</button></div>
+</header>
+
+<main>
+<section class="cover" id="top"><div class="box">
+<h1><span>Bekasyl</span> <span>Panarbek</span></h1>
+<p class="role" data-t="role">Бэкенд-разработчик, Тараз</p>
+<p data-t="lead">Пишу REST API на Node.js, TypeScript и PostgreSQL. Ищу стажировку.</p>
+<p class="game" data-t="game">Сейчас вы запрос GET /bekasyl. Пройдите шесть проверок моего сервера и доберитесь до базы данных.</p>
+<div class="acts"><a class="btn main" href="#about" data-t="enter">Отправить запрос</a><a class="btn" href="#contact" data-t="hurry">Сразу к контактам</a></div>
+</div></section>
+
+<section id="about"><div class="box">
+<h2 data-t="aboutH">Учусь на третьем курсе и пишу бэкенд</h2>
+<p data-t="aboutP">Учусь в Жамбылском инновационном высшем колледже на специальности «Информационные технологии». Мне важно то, что делает API надёжным: проверка данных, вход, ограничение запросов и понятные ошибки.</p>
+<ul class="tri"><li><b data-t="kz">Казахский</b><span data-t="kzL">родной</span></li><li><b data-t="ru">Русский</b><span data-t="ruL">свободно</span></li><li><b data-t="en">Английский</b><span>B1</span></li></ul>
+</div></section>
+
+<section id="api"><div class="box">
+<h2 data-t="apiH">register-login: без проверки никто не войдёт</h2>
+<p data-t="apiP">Регистрация, вход по JWT и защищённый профиль. Отправьте запрос и посмотрите, какая проверка его остановит.</p>
+<div class="pick" id="pick" role="group" aria-label="Request"></div>
+<ol class="path" id="path"></ol>
+<div class="out" aria-live="polite"><pre id="req"></pre><hr><pre id="res"></pre><p id="why"></p></div>
+<p class="note" data-t="simNote">Ответы записаны с настоящего кода, база заменена заглушкой в памяти. Сайт ничего не отправляет.</p>
+<dl>
+<div><dt data-t="d1">В токене только id пользователя</dt><dd data-t="d1p">Он живёт час и не содержит ни личных данных, ни хеша пароля.</dd></div>
+<div><dt data-t="d2">С плохими настройками сервер не запустится</dt><dd data-t="d2p">Секрет JWT короче 32 символов останавливает запуск с понятным сообщением.</dd></div>
+<div><dt data-t="d3">Ошибка входа не выдаёт, что именно неверно</dt><dd data-t="d3p">Неизвестный email и неверный пароль дают один и тот же ответ 401.</dd></div>
+</dl>
+<p class="use">Express 5, TypeScript, Prisma, PostgreSQL, Zod, JWT, bcrypt, Helmet</p>
+<a class="btn" href="https://github.com/bekasylpanarbek/register-login" data-t="code">Код на GitHub</a>
+</div></section>
+
+<section id="apps"><div class="box">
+<h2 data-t="msgH">Мессенджер в духе Telegram</h2>
+<p data-t="msgP">Вход по номеру телефона и коду из SMS, контакты и личные чаты, которые обновляются сразу. Читать чат могут только его участники: это проверяют правила Firestore. Без Firebase приложение запускается в локальном демо-режиме.</p>
+<p class="use">Flutter, Firebase Auth, Firestore</p>
+<a class="btn" href="https://github.com/bekasylpanarbek/telegram" data-t="code">Код на GitHub</a>
+</div></section>
+
+<section id="bank"><div class="box">
+<h2 data-t="bankH">Демо банковского приложения</h2>
+<p data-t="bankP">Карты, переводы по телефону и номеру карты, оплата по QR и коммунальные платежи. Баланс и запись в истории меняются в одной транзакции Firestore. Учебный проект по мотивам Halyk Bank, настоящих операций в нём нет.</p>
+<p class="use">Flutter, Provider, Firebase Auth, Firestore</p>
+<a class="btn" href="https://github.com/bekasylpanarbek/halyk-kazakhstan-demo" data-t="code">Код на GitHub</a>
+</div></section>
+
+<section id="duel"><div class="box">
+<h2 data-t="duelH">StudyDuel: дуэль на знаниях</h2>
+<p data-t="duelP">До десяти вопросов по карточкам против демо-соперника: он получает очко за каждую вашу ошибку. Счёт хранится в Firestore и меняется на экране сразу. Ещё есть колоды, статистика и таблица лидеров.</p>
+<p class="use">Flutter, Firebase Auth, Firestore</p>
+<a class="btn" href="https://github.com/bekasylpanarbek/study-duel" data-t="code">Код на GitHub</a>
+</div></section>
+
+<section id="stack"><div class="box">
+<h2 data-t="stackH">Мой стек в контейнерах</h2>
+<dl class="rows">
+<div><dt data-t="s1">Языки</dt><dd>TypeScript, JavaScript, SQL, Dart</dd></div>
+<div><dt data-t="s2">Бэкенд</dt><dd>Node.js, Express, REST API</dd></div>
+<div><dt data-t="s3">Данные</dt><dd>PostgreSQL, Prisma, Firestore</dd></div>
+<div><dt data-t="s4">Безопасность</dt><dd>JWT, bcrypt, Zod, Helmet</dd></div>
+<div><dt data-t="s5">Мобильные</dt><dd>Flutter, Firebase</dd></div>
+<div><dt data-t="s6">Инструменты</dt><dd>Git, GitHub, Docker, Docker Compose, VS Code</dd></div>
+</dl>
+</div></section>
+
+<section id="contact"><div class="box">
+<h2 class="ok">200 OK</h2>
+<p class="big" data-t="endP">Вы прошли все проверки. Теперь моя очередь: ищу стажировку бэкенд-разработчиком.</p>
+<p data-t="endP2">Хочу работать над настоящим продуктом, в команде и с код-ревью.</p>
+<ul class="links">
+<li><a href="mailto:bekasyldidarovich@gmail.com">bekasyldidarovich@gmail.com</a><button class="btn" id="copy" type="button" data-t="copy">Скопировать</button></li>
+<li><a href="https://t.me/bekasylpanarbek">Telegram: @bekasylpanarbek</a></li>
+<li><a href="https://github.com/bekasylpanarbek">GitHub: bekasylpanarbek</a></li>
+</ul>
+</div></section>
+</main>
+
+<div class="hud" id="hud" aria-hidden="true"><span id="marks"></span><b id="hudName"></b><span id="hudText"></span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
